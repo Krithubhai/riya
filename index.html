@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Surprise for Riya </title>
+
+<style>
+
+/* =================================
+   RIYA'S BIRTHDAY EXPERIENCE
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ffb5d2;
+    --rose: #f47eac;
+    --white: #fffafa;
+    --gold: #f8dca8;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--white);
+    background: #211522;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND IMAGE */
+
+.background-image {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -3;
+}
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(27, 13, 30, 0.78),
+            rgba(65, 24, 48, 0.65)
+        );
+    z-index: -2;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    min-height: 100vh;
+    width: 100%;
+    padding: 55px 20px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* INTRODUCTION */
+
+.top-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: var(--pink);
+    text-shadow: 0 0 25px rgba(255, 140, 190, 0.6);
+}
+
+.subtitle {
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: #ffe4ee;
+    margin-bottom: 38px;
+}
+
+/* PHOTO FRAME */
+
+.photo-wrapper {
+    position: relative;
+    width: 255px;
+    height: 315px;
+    padding: 9px;
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    box-shadow:
+        0 0 35px rgba(255, 128, 180, 0.35),
+        0 20px 60px rgba(0,0,0,0.3);
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+.photo-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border: 1px solid rgba(255,190,220,0.6);
+    border-radius: 31px;
+    z-index: -1;
+}
+
+.photo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 17px;
+}
+
+/* BIRTHDAY MESSAGE */
+
+.birthday-title {
+    font-size: 32px;
+    margin-top: 35px;
+    color: #ffe0ed;
+}
+
+.birthday-subtitle {
+    max-width: 480px;
+    margin-top: 15px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #f9e8ef;
+}
+
+/* SURPRISE BUTTON */
+
+.surprise-btn {
+    margin-top: 32px;
+    padding: 17px 35px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+    cursor: pointer;
+
+    background: linear-gradient(
+        135deg,
+        #ed82b1,
+        #b78be9
+    );
+
+    box-shadow: 0 10px 35px rgba(237,130,177,0.35);
+    transition: all 0.35s ease;
+}
+
+.surprise-btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 15px 40px rgba(255,150,205,0.5);
+}
+
+.surprise-btn:disabled {
+    opacity: 0.8;
+    cursor: default;
+}
+
+/* PERSONAL LETTER */
+
+#surprise {
+    width: min(100%, 570px);
+    margin-top: 45px;
+    padding: 35px 30px;
+
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+
+    backdrop-filter: blur(18px);
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+
+    animation: reveal 1s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+.letter-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.letter-heading {
+    color: #ffe0ed;
+    font-size: 27px;
+    margin: 20px 0;
+}
+
+.letter-text {
+    font-size: 15px;
+    line-height: 2;
+    color: #fff5f9;
+    text-align: center;
+}
+
+.letter-divider {
+    width: 70px;
+    height: 2px;
+    margin: 25px auto;
+    background: var(--pink);
+    border-radius: 10px;
+}
+
+.signature {
+    margin-top: 28px;
+    color: var(--gold);
+    font-style: italic;
+    font-size: 15px;
+}
+
+/* CODING JOKE */
+
+.code-card {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.12);
+    text-align: left;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 2;
+    color: #b8ffd8;
+}
+
+.code-card .comment {
+    color: #ffb5d2;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 55px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #f4d6e4;
+    opacity: 0.8;
+}
+
+/* ANIMATIONS */
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    animation: heartRise 6s linear forwards;
+    z-index: 5;
+}
+
+@keyframes heartRise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 13px;
+    pointer-events: none;
+    z-index: 10;
+    animation: confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 500px) {
+
+    .container {
+        padding: 40px 18px;
+    }
+
+    .photo-wrapper {
+        width: 215px;
+        height: 270px;
+    }
+
+    .birthday-title {
+        font-size: 27px;
+    }
+
+    #surprise {
+        padding: 25px 20px;
+    }
+
+    .letter-text {
+        font-size: 14px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<img
+    src="riya_back.jpg"
+    class="background-image"
+    alt=""
+>
+
+<div class="background-overlay"></div>
+
+
+<!-- MAIN BIRTHDAY PAGE -->
+
+<main class="container">
+
+    <p class="top-label">
+        ? A LITTLE SOMETHING JUST FOR YOU ?
+    </p>
+
+    <h1>
+        Hey, <span>Riya!</span>    </h1>
+
+    <p class="subtitle">
+        Today, the world celebrates YOU.    </p>
+
+
+    <!-- RIYA'S PHOTO -->
+
+    <div class="photo-wrapper">
+
+        <img
+            src="riya.jpg"
+            alt="A beautiful memory of Riya"
+        >
+
+    </div>
+
+
+    <h2 class="birthday-title">
+        Happy Birthday,
+ Riya   </h2>
+
+    <p class="birthday-subtitle">
+
+        Another year, another chapter, and another
+        opportunity to make beautiful memories.
+
+        Today is all about celebrating the wonderful
+        person you are.    </p>
+
+
+    <!-- SURPRISE BUTTON -->
+
+    <button class="surprise-btn" id="surpriseBtn">
+
+        OPEN YOUR LITTLE SURPRISE    </button>
+
+
+    <!-- PERSONAL MESSAGE -->
+
+    <section id="surprise" class="hidden">
+
+        <p class="letter-label">
+            A MESSAGE FROM THE HEART
+        </p>
+
+        <h2 class="letter-heading">
+            Dear Riya,        </h2>
+
+        <div class="letter-divider"></div>
+
+        <p class="letter-text">
+
+            On your special day, I just want to wish
+            you something more meaningful than just
+            another year of life.
+
+            <br><br>
+
+            May you always find reasons to smile,
+            courage when life gets difficult, and
+            happiness in even the smallest moments.
+
+            <br><br>
+
+            May every dream you carry in your heart
+            slowly turn into something beautiful.
+            May you meet people who genuinely value
+            you, opportunities that help you grow,
+            and experiences that make life worth
+            remembering.
+
+            <br><br>
+
+            Never underestimate how special you are.
+            Keep being yourself, keep believing in
+            your abilities, and never let the world
+            take away that beautiful smile.
+
+            <br><br>
+
+            I'm genuinely glad to have you as a
+            friend, and I hope this little surprise
+            reminds you that someone took a moment
+            to make your day a little brighter.
+
+            <br><br>
+
+            You deserve all the beautiful things
+            life has to offer.
+
+        </p>
+
+        <div class="letter-divider"></div>
+
+        <p class="signature">
+            Wishing you endless happiness.            <br>
+            From your fellow Software Engineer, Avikrith Chand       </p>
+
+
+        <!-- SOFTWARE ENGINEERING HUMOUR -->
+
+        <div class="code-card">
+
+            <span class="comment">
+                // Special birthday program for Riya
+            </span>
+
+            <br>
+
+            function birthday() {
+
+            <br>
+
+            &nbsp;&nbsp;happiness = Infinity;
+
+            <br>
+
+            &nbsp;&nbsp;success = Unlimited;
+
+            <br>
+
+            &nbsp;&nbsp;smiles = Always;
+
+            <br>
+
+            &nbsp;&nbsp;badDays = 0;
+
+            <br>
+
+            &nbsp;&nbsp;dreams = "Achieved";
+
+            <br>
+
+            }
+
+            <br><br>
+
+            <span class="comment">
+                // Status: Riya deserves the best! 
+            </span>
+
+        </div>
+
+        <h2 class="letter-heading">
+            Stay wonderful, Riya.
+        </h2>
+
+    </section>
+
+
+    <footer>
+
+        MADE WITH Avikrith Chand AND A LITTLE BIT OF CODE
+
+ LOL        <br><br>
+
+        RIYA.EXE | BIRTHDAY EDITION 2026
+
+    </footer>
+
+</main>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const button = document.getElementById("surpriseBtn");
+
+const surprise = document.getElementById("surprise");
+
+let opened = false;
+
+
+button.addEventListener("click", function() {
+
+    if (opened) return;
+
+    opened = true;
+
+    // Reveal the birthday letter
+
+    surprise.classList.remove("hidden");
+
+    button.innerText = "SURPRISE UNLOCKED! ??";
+
+    button.disabled = true;
+
+
+    // CONFETTI EXPLOSION
+
+    const colours = [
+        "#ff8fbd",
+        "#c8a2ff",
+        "#ffe4a6",
+        "#ffffff",
+        "#a6ffda",
+        "#ffb5d2"
+    ];
+
+    for (let i = 0; i < 120; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.backgroundColor =
+            colours[Math.floor(Math.random() * colours.length)];
+
+        piece.style.animationDuration =
+            (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 5500);
+
+    }
+
+
+    // FLOATING HEARTS
+
+    for (let i = 0; i < 30; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("div");
+
+            heart.className = "heart";
+
+            heart.innerHTML = ["??", "??", "??", "??", "?"][
+                Math.floor(Math.random() * 5)
+            ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (Math.random() * 18 + 16) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6500);
+
+        }, i * 120);
+
+    }
+
+
+    // SCROLL TO THE LETTER
+
+    setTimeout(() => {
+
+        surprise.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }, 350);
+
+});
+
+</script>
+
+</body>
+</html>
